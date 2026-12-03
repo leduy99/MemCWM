@@ -1,0 +1,114 @@
+{
+ "naruto_anime2d_2s0": {
+  "clip": "clip_d1l_000",
+  "i": 444,
+  "j": 1304,
+  "absence_s": 15.8,
+  "gap_s": 35.8,
+  "close": true
+ },
+ "gojo_spiderverse_2s0": {
+  "clip": "clip_d1l_011",
+  "i": 420,
+  "j": 1333,
+  "absence_s": 17.8,
+  "gap_s": 38.0,
+  "close": true
+ },
+ "gojo_spiderverse_s0": {
+  "clip": "clip_d1l_011",
+  "i": 420,
+  "j": 1333,
+  "absence_s": 17.8,
+  "gap_s": 38.0,
+  "close": true
+ },
+ "pikachu_vangogh_s0": {
+  "clip": "clip_d1l_038",
+  "i": 240,
+  "j": 860,
+  "absence_s": 8.4,
+  "gap_s": 25.8,
+  "close": true
+ },
+ "thanos_ukiyoe_2s0": {
+  "clip": "clip_d1l_005",
+  "i": 396,
+  "j": 1190,
+  "absence_s": 15.4,
+  "gap_s": 33.1,
+  "close": true
+ },
+ "ironman_realistic_2s0": {
+  "clip": "clip_d1l_035",
+  "i": 432,
+  "j": 1214,
+  "absence_s": 16.2,
+  "gap_s": 32.6,
+  "close": true
+ },
+ "batman_gotham_2s2": {
+  "clip": "clip_d1l_015",
+  "i": 420,
+  "j": 1293,
+  "absence_s": 15.9,
+  "gap_s": 36.4,
+  "close": true
+ },
+ "luffy_watercolor_2s0": {
+  "clip": "clip_d1l_004",
+  "i": 432,
+  "j": 1208,
+  "absence_s": 15.5,
+  "gap_s": 32.3,
+  "close": true
+ },
+ "spiderman_pixel_2s2": {
+  "clip": "clip_d1l_023",
+  "i": 480,
+  "j": 1283,
+  "absence_s": 15.4,
+  "gap_s": 33.5,
+  "close": true
+ },
+ "mario_clay_2s1": {
+  "clip": "clip_d1l_021",
+  "i": 480,
+  "j": 1310,
+  "absence_s": 15.5,
+  "gap_s": 34.6,
+  "close": true
+ },
+ "elsa_ghibli_2s0": {
+  "clip": "clip_d1l_041",
+  "i": 396,
+  "j": 840,
+  "absence_s": 14.5,
+  "gap_s": 18.5,
+  "close": false
+ },
+ "vader_inkwash_2s0": {
+  "clip": "clip_d1l_033",
+  "i": 408,
+  "j": 839,
+  "absence_s": 15.5,
+  "gap_s": 18.0,
+  "close": false
+ },
+ "link_lowpoly_2s0": {
+  "clip": "clip_d1l_040",
+  "i": 408,
+  "j": 1142,
+  "absence_s": 14.4,
+  "gap_s": 30.6,
+  "close": true
+ },
+ "goku_retro90s_2s1": {
+  "clip": "clip_d1l_031",
+  "i": 456,
+  "j": 1231,
+  "absence_s": 15.8,
+  "gap_s": 32.3,
+  "close": true
+ }
+}

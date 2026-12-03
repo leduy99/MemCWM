@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemCWM</title>
+<meta name="description" content="MemCWM: memory for revisits in code world models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="wordmark" href="#top">MemCWM</a>
+    <nav aria-label="Sections">
+      <a href="#method">Method</a><a href="#revisits">Results</a>
+      <a href="#loops">Loops</a><a href="#unreal">Unreal</a><a href="#styles">Styles</a><a href="#cite">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1>MemCWM</h1>
+      <p class="sub">Memory for Revisits in Code World Models</p>
+      <p class="authors">Duy Le Dinh Anh, Tingting Liao, Dequan Yang, Xuezhi Liang, Guangyi Liu<br><small>Mohamed bin Zayed University of Artificial Intelligence</small></p>
+      <p class="tldr">A code world model already knows the depth of every pixel. MemCWM uses it to read back what the
+        renderer drew before, so <b>places look the same when you return, even minutes later.</b></p>
+      <div class="pills">
+        <a class="pill solid" href="#method">How it works</a>
+        <a class="pill off" aria-disabled="true">Paper <small>soon</small></a>
+        <a class="pill" href="https://github.com/leduy99/MemCWM">Code</a>
+        <a class="pill" href="#cite">BibTeX</a>
+      </div>
+    </div>
+    <div class="hero-main">
+      <figure class="hero-video">
+        <video src="media/videos/promo.mp4?v=4" poster="media/videos/promo.jpg?v=4" autoplay muted loop playsinline controls preload="auto"></video>
+        <figcaption>Overview video, 1:48</figcaption>
+      </figure>
+      <div class="hero-side">
+        <figure class="hero-fig">
+          <div class="hero-hud"><span class="status" id="hero-status">Exploring</span><span class="t" id="hero-t">t = 0 s</span></div>
+          <svg class="map" id="hero-map" aria-label="A 165 s walk round a block, drawn as it is walked; returns light up"></svg>
+          <figcaption class="hero-cap"><span><i class="dot first"></i>first visit</span><span><i class="dot ours"></i>return, drawn from memory</span>
+            <span class="muted">165 s walk at 14× speed</span></figcaption>
+        </figure>
+      </div>
+        <div class="stats hero-stats">
+          <div class="stat"><div class="num"><s>.542</s> → <em>.474</em></div><div class="lbl">consistency LPIPS on CARLA-Revisit, without and with memory</div></div>
+          <div class="stat"><div class="num"><em>18</em>/18</div><div class="lbl">two-minute loop walks more consistent</div></div>
+          <div class="stat"><div class="num"><em>+8%</em></div><div class="lbl">time per frame, no added attention tokens</div></div>
+          <div class="stat"><div class="num"><em>20</em>/20</div><div class="lbl">Unreal walks improve, trained on CARLA only</div></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Walk away. Come back.</h2>
+      <p class="lead">Same renderer and seed, memory off and on. Numbers are LPIPS of the return against the model's own first visit.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Which visit" id="back-seg">
+        <button data-v="auto" aria-pressed="true">Auto</button><button data-v="a" aria-pressed="false">First visit</button><button data-v="b" aria-pressed="false">Return</button>
+      </div>
+      <span class="sans muted" id="back-when" style="font-size:14px"></span>
+    </div>
+    <div class="backs" id="backs">
+    <div class="back-row">
+      <p class="back-head"><b>Unreal temple</b><span>, zero-shot</span><span class="back-gap" id="back0-gap"></span></p>
+      <div class="back-grid">
+        <figure><div class="frame"><img class="a" src="media/figures/back0_na.jpg" alt="Unreal temple, without memory, first visit"><img class="b" src="media/figures/back0_nb.jpg" alt="Unreal temple, without memory, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--base)"></i>Without memory</span><span id="back0-n"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back0_ma.jpg" alt="Unreal temple, MemCWM, first visit"><img class="b" src="media/figures/back0_mb.jpg" alt="Unreal temple, MemCWM, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ours)"></i>MemCWM</span><span id="back0-m"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back0_ga.jpg" alt="Unreal temple, ground truth, first visit"><img class="b" src="media/figures/back0_gb.jpg" alt="Unreal temple, ground truth, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ink)"></i>Ground truth</span><span>engine render</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="back-row">
+      <p class="back-head"><b>Unreal train station</b><span>, zero-shot</span><span class="back-gap" id="back1-gap"></span></p>
+      <div class="back-grid">
+        <figure><div class="frame"><img class="a" src="media/figures/back1_na.jpg" alt="Unreal train station, without memory, first visit" loading="lazy"><img class="b" src="media/figures/back1_nb.jpg" alt="Unreal train station, without memory, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--base)"></i>Without memory</span><span id="back1-n"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back1_ma.jpg" alt="Unreal train station, MemCWM, first visit" loading="lazy"><img class="b" src="media/figures/back1_mb.jpg" alt="Unreal train station, MemCWM, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ours)"></i>MemCWM</span><span id="back1-m"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back1_ga.jpg" alt="Unreal train station, ground truth, first visit" loading="lazy"><img class="b" src="media/figures/back1_gb.jpg" alt="Unreal train station, ground truth, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ink)"></i>Ground truth</span><span>engine render</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="back-row">
+      <p class="back-head"><b>CARLA street</b><span>, in domain</span><span class="back-gap" id="back2-gap"></span></p>
+      <div class="back-grid">
+        <figure><div class="frame"><img class="a" src="media/figures/back2_na.jpg" alt="CARLA street, without memory, first visit" loading="lazy"><img class="b" src="media/figures/back2_nb.jpg" alt="CARLA street, without memory, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--base)"></i>Without memory</span><span id="back2-n"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back2_ma.jpg" alt="CARLA street, MemCWM, first visit" loading="lazy"><img class="b" src="media/figures/back2_mb.jpg" alt="CARLA street, MemCWM, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ours)"></i>MemCWM</span><span id="back2-m"></span></figcaption></figure>
+        <figure><div class="frame"><img class="a" src="media/figures/back2_ga.jpg" alt="CARLA street, ground truth, first visit" loading="lazy"><img class="b" src="media/figures/back2_gb.jpg" alt="CARLA street, ground truth, return" loading="lazy"></div>
+          <figcaption><span><i class="tag" style="background:var(--ink)"></i>Ground truth</span><span>engine render</span></figcaption></figure>
+      </div>
+    </div>
+    </div>
+    <p class="cap">Trained on CARLA only; lower LPIPS is better.</p>
+  </div>
+</section>
+
+<section class="section tint abstract" id="abstract">
+  <div class="wrap">
+    <div class="abs">
+      <h2>Structure is in the code. Appearance is not.</h2>
+      <div class="prose">
+        <p class="lead">The proxy says where a facade is, not what it looked like. MemCWM reads that back from the
+          renderer's own frames, through the proxy depth.</p>
+        <details class="more"><summary>Full abstract</summary>
+          <p>A code world model keeps its world as code and renders it with a video model through a proxy of depth and
+            semantic classes. Structure persists in the code, but appearance exists only in the frames the renderer
+            generated, and the renderer sees only a few seconds of them: when the camera returns to a facade, the proxy
+            says where it is, but not what it looked like. A code world model needs no estimated geometry to remember: the
+            proxy gives depth for every pixel, and the camera is part of the state. MemCWM lifts each pixel of the
+            frame being rendered with its proxy depth, projects it into keyframes the renderer generated, and keeps the
+            colour where a keyframe saw the same surface. The result is written into the reference channel the renderer
+            already reads: no added attention tokens, no trainable module, no per-scene optimization. A revisit gate shows
+            memory only on surfaces that have left the recent past or are now seen from much farther. We build it into a
+            causal, four-step renderer on LTX-2.3 and render CARLA-Revisit with ground truth for both visits. There, memory
+            lowers the renderer's LPIPS to its own first visits from .542 to .474 at 8% extra cost and keeps it closer to
+            ground truth than every runnable baseline. Reading memory through the coarse proxy does nearly as well as
+            through exact depth, and memory does better than doubling the renderer's history at about a seventh of the
+            extra time. Back at the start of a walk round a block, memory restores the close view the renderer drew two
+            minutes earlier, which its recent, distant views of the place could not keep.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Remember through the proxy</h2>
+      <p class="lead">Proxy depth and camera are all memory needs.</p>
+    </div>
+    <figure class="mfig" id="mfig">
+      <div class="mfig-bar">
+        <div class="seg" role="group" aria-label="Memory">
+          <button aria-pressed="true" data-mem="on">Memory on</button><button aria-pressed="false" data-mem="off">Memory off</button>
+        </div>
+        <span class="mfig-hint">Click a step, or the output to see the first visit.</span>
+      </div>
+      <svg id="msvg" viewBox="0 0 1200 600" role="img" aria-label="MemCWM pipeline: the code world compiles into a proxy; generated keyframes are stored in a memory bank, retrieved by a voxel map, warped into the current view through proxy depth, and composited onto the proxy behind a revisit gate as the reference of a four-step causal renderer">
+        <defs>
+          <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5468"/></marker>
+          <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5fc9"/></marker>
+          <marker id="ah-mem" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0883a"/></marker>
+          <marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e86"/></marker>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e6eefb"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2f5fc9" stroke-width="1.4" opacity=".6"/></pattern>
+          <clipPath id="rc"><rect width="112" height="64" rx="5"/></clipPath>
+        </defs>
+
+        <!-- panels -->
+        <rect class="pan p-teal" x="14" y="44" width="276" height="356" rx="14"/>
+        <rect class="pan p-blue" x="540" y="44" width="400" height="266" rx="14"/>
+        <rect class="pan p-lav" x="462" y="370" width="488" height="200" rx="14"/>
+        <g class="ptitle"><circle cx="36" cy="70" r="11" fill="#2e9e86"/><text x="36" y="74.5" class="num">1</text><text x="54" y="75">Proxy from code</text></g>
+        <g class="ptitle"><circle cx="562" cy="70" r="11" fill="#2f5fc9"/><text x="562" y="74.5" class="num">2</text><text x="580" y="75">Causal renderer</text>
+          <text x="924" y="75" class="sub" text-anchor="end">LTX-2.3, 4 steps</text></g>
+        <g class="ptitle"><circle cx="484" cy="396" r="11" fill="#8c7bd6"/><text x="484" y="400.5" class="num">3</text><text x="502" y="401">Geometry retrieval</text></g>
+
+        <!-- 1 proxy from code -->
+        <g class="el s4">
+          <text x="30" y="148" class="lb b">Code world</text>
+          <rect x="30" y="156" width="108" height="80" rx="8" class="card"/>
+          <text x="40" y="181" class="code">walk(1.2)</text><text x="40" y="201" class="code">turn(15)</text><text x="40" y="221" class="code">cam.follow()</text>
+          <path d="M138 196H151V120H164M151 196V244H164" class="ar" marker-end="url(#ah-ink)"/>
+          <image href="media/figures/method/classes.jpg" x="164" y="212" width="112" height="64" class="thumb"/><rect x="164" y="212" width="112" height="64" rx="5" class="fr teal"/>
+          <text x="220" y="294" class="lb">Classes</text>
+          <path d="M90 236V312" class="ar" marker-end="url(#ah-ink)"/>
+          <rect x="30" y="314" width="244" height="72" rx="8" class="card"/>
+          <text x="42" y="332" class="sm">Camera path</text>
+          <rect x="66" y="340" width="190" height="34" rx="15" class="loop"/>
+          <rect x="96" y="349" width="30" height="16" rx="2" class="bld"/><rect x="134" y="349" width="24" height="16" rx="2" class="bld"/><rect x="166" y="349" width="34" height="16" rx="2" class="bld"/><rect x="208" y="349" width="22" height="16" rx="2" class="bld"/>
+          <path d="M80 374l15 -7v14z" class="cam1"/><path d="M84 378l15 -7v14z" class="cam2"/>
+        </g>
+        <g class="el s3 s4">
+          <image href="media/figures/method/depth.jpg" x="164" y="88" width="112" height="64" class="thumb"/><rect x="164" y="88" width="112" height="64" rx="5" class="fr teal"/>
+          <text x="220" y="170" class="lb">Depth</text>
+        </g>
+        <!-- reference = proxy (+) memory -->
+        <g class="el s4">
+          <path d="M276 120H332V171" class="ar flow" marker-end="url(#ah-ink)"/>
+          <path d="M276 244H318V182H321" class="ar flow" marker-end="url(#ah-ink)"/>
+          <circle cx="332" cy="182" r="11" class="plus"/><path d="M332 175v14M325 182h14" class="plusx"/>
+          <path d="M343 182H360" class="ar flow" marker-end="url(#ah-ink)"/>
+          <text x="418" y="140" class="lb">Reference</text>
+          <image id="m-ref" href="media/figures/method/reference.jpg" x="362" y="150" width="112" height="64" class="thumb"/><rect x="362" y="150" width="112" height="64" rx="5" class="fr teal"/>
+          <path d="M474 182H489" class="ar flow" marker-end="url(#ah-ink)"/>
+          <polygon points="490,162 518,171 518,193 490,202" class="trap"/><text x="503" y="187" class="lb">E</text>
+          <path d="M518 182H530V120H557" class="ar flow" marker-end="url(#ah-ink)"/>
+        </g>
+
+        <!-- 2 causal renderer -->
+        <g class="el s4">
+          <text x="808" y="22" class="lb">Segment caption</text><path d="M808 30V95" class="ar" marker-end="url(#ah-ink)"/>
+          <rect x="558" y="96" width="84" height="48" rx="9" class="mb b-white"/><text x="600" y="116" class="bt">Patch</text><text x="600" y="132" class="bt">embed</text>
+          <rect x="656" y="96" width="92" height="48" rx="9" class="mb b-or"/><text x="702" y="116" class="bt">Self-</text><text x="702" y="132" class="bt">attention</text>
+          <rect x="762" y="96" width="92" height="48" rx="9" class="mb b-or"/><text x="808" y="116" class="bt">Text</text><text x="808" y="132" class="bt">attention</text>
+          <rect x="868" y="96" width="58" height="48" rx="9" class="mb b-red"/><text x="897" y="125" class="bt">FFN</text>
+          <path d="M642 120H655M748 120H761M854 120H867" class="ar flow" marker-end="url(#ah-ink)"/>
+          <text x="926" y="166" class="lb i e">× L</text>
+          <text x="558" y="216" class="sm">Anchor</text><text x="620" y="216" class="sm">History 24</text><text x="806" y="216" class="sm">Current 8</text>
+          <rect x="558" y="224" width="14" height="14" rx="2" class="tk-anc"/>
+          <g class="tk-h"><rect x="620" y="224" width="14" height="14" rx="2"/><rect x="638" y="224" width="14" height="14" rx="2"/><rect x="656" y="224" width="14" height="14" rx="2"/><rect x="674" y="224" width="14" height="14" rx="2"/><rect x="692" y="224" width="14" height="14" rx="2"/><rect x="710" y="224" width="14" height="14" rx="2"/><rect x="728" y="224" width="14" height="14" rx="2"/></g>
+          <text x="749" y="236" class="sm">…</text>
+          <g class="tk-c"><rect x="806" y="224" width="14" height="14" rx="2"/><rect x="824" y="224" width="14" height="14" rx="2"/><rect x="842" y="224" width="14" height="14" rx="2"/><rect x="860" y="224" width="14" height="14" rx="2"/></g>
+          <path d="M702 222V145" class="ar" marker-end="url(#ah-ink)"/>
+          <text x="558" y="282" class="memtok">0 memory tokens</text>
+          <path d="M926 120H955" class="ar flow" marker-end="url(#ah-ink)"/>
+          <polygon points="956,130 984,140 984,100 956,110" class="trap"/><text x="970" y="125" class="lb">D</text>
+          <path d="M984 120H1003" class="ar flow" marker-end="url(#ah-ink)"/>
+        </g>
+        <!-- output -->
+        <g class="el s1 s4">
+          <text x="1084" y="66" class="lb">Generated video</text>
+          <g id="m-out" class="clickable" tabindex="0" role="button" aria-label="Toggle first visit and return">
+            <image id="m-out-img" href="media/figures/method/out.jpg" x="1004" y="77" width="160" height="91" class="thumb"/><rect x="1004" y="77" width="160" height="91" rx="6" class="fr blue"/>
+          </g>
+          <text id="m-out-cap" x="1084" y="186" class="sm c">return at 46.7 s</text>
+        </g>
+
+        <!-- store -->
+        <g class="el s1">
+          <path d="M1084 194V404" class="ar a-blue flow" marker-end="url(#ah-blue)"/><text x="1094" y="300" class="lb blue">Store</text>
+        </g>
+        <g class="el s1 s2">
+          <image href="media/figures/method/key4.jpg" x="1016" y="406" width="160" height="91" class="thumb"/><rect x="1016" y="406" width="160" height="91" rx="6" class="fr mem"/>
+          <image href="media/figures/method/key3.jpg" x="1010" y="412" width="160" height="91" class="thumb"/><rect x="1010" y="412" width="160" height="91" rx="6" class="fr mem"/>
+          <image href="media/figures/method/key2.jpg" x="1004" y="418" width="160" height="91" class="thumb"/><rect x="1004" y="418" width="160" height="91" rx="6" class="fr mem"/>
+          <text x="1084" y="532" class="lb b">Memory bank</text><text x="1084" y="550" class="sm c">keyframe every 0.5 s</text>
+        </g>
+
+        <!-- 3 retrieval -->
+        <g class="el s2 mem">
+          <path d="M1003 464H929" class="ar a-mem flow" marker-end="url(#ah-mem)"/>
+          <g class="vox"><rect x="860" y="442" width="22" height="22"/><rect x="882" y="442" width="22" height="22" class="on"/><rect x="904" y="442" width="22" height="22"/><rect x="860" y="464" width="22" height="22"/><rect x="882" y="464" width="22" height="22"/><rect x="904" y="464" width="22" height="22"/></g>
+          <text x="893" y="508" class="sm c">Voxel map</text><text x="893" y="524" class="sm c">≤ 48 views</text>
+          <path d="M859 464H825" class="ar a-mem flow" marker-end="url(#ah-mem)"/>
+        </g>
+        <g class="el s3 mem">
+          <image href="media/figures/method/depth.jpg" x="712" y="432" width="112" height="64" class="thumb"/><rect x="712" y="432" width="112" height="64" rx="5" class="fr teal"/>
+          <text x="768" y="516" class="sm c">Current depth</text>
+          <image href="media/figures/method/key.jpg" x="478" y="432" width="112" height="64" class="thumb"/><rect x="478" y="432" width="112" height="64" rx="5" class="fr mem"/>
+          <text x="534" y="516" class="sm c">Keyframe</text>
+          <path d="M750 470C722 404 574 404 542 474" class="warp flow"/><circle cx="750" cy="470" r="3.5" class="dot"/><circle cx="542" cy="476" r="3.5" class="dot"/>
+          <text x="646" y="416" class="lb memc">Warp</text>
+          <path d="M304 140V586H768V498" class="pd flow" marker-end="url(#ah-teal)"/><text x="540" y="580" class="sm tealc">proxy depth</text>
+          <path d="M477 464H443" class="ar a-mem flow" marker-end="url(#ah-mem)"/>
+        </g>
+        <g class="el s3 s4 mem">
+          <image href="media/figures/method/memory.jpg" x="330" y="432" width="112" height="64" class="thumb"/><rect x="330" y="432" width="112" height="64" rx="5" class="fr mem"/>
+          <text x="386" y="516" class="lb">Memory</text>
+        </g>
+        <g class="el s4 mem">
+          <path d="M334 431V194" class="ar a-mem flow" marker-end="url(#ah-mem)"/><text x="342" y="330" class="lb memc">Revisit gate</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps4" id="msteps">
+      <li><button data-s="1"><span class="n">1</span><span class="h">Store what was drawn</span><span class="d">A keyframe every 0.5 s, with its depth and camera.</span></button></li>
+      <li><button data-s="2"><span class="n">2</span><span class="h">Retrieve the views that saw it</span><span class="d">A voxel map picks up to 48 views of these surfaces.</span></button></li>
+      <li><button data-s="3"><span class="n">3</span><span class="h">Read through the proxy</span><span class="d">Warp each pixel into them through proxy depth.</span></button></li>
+      <li><button data-s="4"><span class="n">4</span><span class="h">Gate and render</span><span class="d">Memory joins the proxy reference: no new tokens.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section tint" id="revisits">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Revisits, town by town</h2>
+      <p class="lead">48 held-out CARLA-Revisit clips. Click a return to jump to it.</p>
+    </div>
+    <div class="controls"><div class="seg" role="group" aria-label="Town" id="d1-seg"></div></div>
+    <div class="player">
+      <div><div class="cols3"><span>Without memory</span><span>MemCWM</span><span>Ground truth</span></div>
+        <video class="sbs" id="d1-video" controls muted playsinline preload="none"></video></div>
+      <div class="side two">
+        <div class="col">
+          <div class="map-card"><div class="lbl"><span>Route, top view</span><span id="d1-t">0.0 s</span></div>
+            <svg class="map" id="d1-map"></svg><div class="mkey" id="d1-key"></div></div>
+          <ul class="returns" id="d1-returns"></ul>
+        </div>
+        <div class="chart">
+          <div class="chart-title">Consistency vs. fidelity</div>
+          <div class="chart-sub">LPIPS, lower is better on both axes.</div>
+          <div id="d1-scatter"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2 results-row">
+      <div class="chart">
+        <div class="chart-title">Consistency vs. cost</div>
+        <div class="chart-sub">GPU-seconds per second of video (A100). Open: camera input.</div>
+        <div id="cost-scatter"></div>
+      </div>
+      <div class="table-wrap"><table>
+        <caption>CARLA-Revisit. PSNR, LPIPS: return vs. ground truth. Consistency: vs. the model's own first visit.</caption>
+        <thead><tr><th>Method</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>Consistency ↓</th><th>Revisit ↑</th><th>Gain ↑</th></tr></thead>
+        <tbody id="d1-table"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="loops">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Two minutes later</h2>
+      <p class="lead">18 walks of 165 s round a block, back after up to 129 s. Memory helps on all 18.</p>
+    </div>
+    <div class="study">
+      <div>
+        <div class="map-card"><div class="lbl"><span id="loop-title">Route, top view</span><span id="loop-t"></span></div>
+          <svg class="map" id="loop-map"></svg><div class="mkey" id="loop-key"></div></div>
+        <div class="timeline" id="loop-timeline"></div>
+      </div>
+      <div class="chart">
+        <div class="chart-title">LPIPS per walk, without → with memory</div>
+        <div class="legend" id="loop-legend"></div>
+        <ul class="walks" id="walks"></ul>
+        <div class="walk-axis" id="walk-axis"></div>
+        <p class="cap">Click a walk to draw its route.</p>
+      </div>
+    </div>
+    <div style="margin-top:clamp(36px,4vw,56px)">
+      <div class="cols3"><span>Without memory</span><span>MemCWM</span><span>Ground truth</span></div>
+      <video class="sbs" id="loop-video" src="media/videos/loop.mp4" poster="media/videos/loop.jpg" controls muted playsinline preload="none"></video>
+      <p class="cap">Walk 011, Town01.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="unreal">
+  <div class="wrap">
+    <div class="intro">
+      <h2>New worlds, same memory</h2>
+      <p class="lead">Unreal Engine scenes, zero-shot: trained on CARLA only. LPIPS .633 → .563 over all 20 walks.</p>
+    </div>
+    <div class="controls"><div class="seg" role="group" aria-label="Environment" id="ue-seg"></div></div>
+    <div class="player">
+      <div><div class="cols3"><span>Without memory</span><span>MemCWM</span><span>Ground truth</span></div>
+        <video class="sbs" id="ue-video" controls muted playsinline preload="none"></video></div>
+      <div class="side two">
+        <div class="col">
+          <div class="map-card"><div class="lbl"><span>Camera, top view</span><span id="ue-t">0.0 s</span></div>
+            <svg class="map" id="ue-map"></svg><div class="mkey" id="ue-key"></div></div>
+          <ul class="returns" id="ue-returns"></ul>
+        </div>
+        <div class="chart">
+          <div class="chart-title">All 20 Unreal walks</div>
+          <div class="chart-sub">Consistency LPIPS, lower is better.</div>
+          <div id="ue-dumbbell"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="styles">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Characters and styles</h2>
+      <p class="lead">Only the first frame is restyled. One-minute walks; pick a take below.</p>
+    </div>
+    <div class="feature">
+      <figure class="fv"><video id="st-video" controls muted loop playsinline preload="none"></video>
+        <figcaption id="st-cap"></figcaption></figure>
+      <div class="fs">
+        <figure><img id="st-a" alt="First visit"><figcaption><span style="color:var(--first)">First visit</span><span id="st-ta"></span></figcaption></figure>
+        <figure><img id="st-b" alt="Revisit"><figcaption><span style="color:var(--ours)">Revisit</span><span id="st-tb"></span></figcaption></figure>
+      </div>
+    </div>
+    <div class="thumbs" id="st-thumbs" role="group" aria-label="Character and style"></div>
+    <p class="note">Characters are the property of their respective owners and appear here for research demonstration only.</p>
+  </div>
+</section>
+
+<section class="section tint" id="cite">
+  <div class="wrap">
+    <div class="intro"><h2>BibTeX</h2></div>
+<pre id="bib">@article{memcwm2026,
+  title  = {MemCWM: Memory for Revisits in Code World Models},
+  author = {Duy Le Dinh Anh and Tingting Liao and Dequan Yang and Xuezhi Liang and Guangyi Liu},
+  year   = {2026}
+}</pre>
+    <button class="pill copy" id="copy-bib">Copy BibTeX</button>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>MemCWM. Charts and maps are drawn from the paper's evaluation data.</span><a href="#top">Back to top</a></div></footer>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
