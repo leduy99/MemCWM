@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+outputs/
+checkpoints/
+*.safetensors
+*.pt
+.claude/settings.local.json
