@@ -79,22 +79,6 @@
   "gap_s": 34.6,
   "close": true
  },
- "elsa_ghibli_2s0": {
-  "clip": "clip_d1l_041",
-  "i": 396,
-  "j": 840,
-  "absence_s": 14.5,
-  "gap_s": 18.5,
-  "close": false
- },
- "vader_inkwash_2s0": {
-  "clip": "clip_d1l_033",
-  "i": 408,
-  "j": 839,
-  "absence_s": 15.5,
-  "gap_s": 18.0,
-  "close": false
- },
  "link_lowpoly_2s0": {
   "clip": "clip_d1l_040",
   "i": 408,
