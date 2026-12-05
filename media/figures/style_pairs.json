@@ -57,27 +57,19 @@
  },
  "luffy_watercolor_2s0": {
   "clip": "clip_d1l_004",
-  "i": 432,
-  "j": 1208,
-  "absence_s": 15.5,
-  "gap_s": 32.3,
-  "close": true
+  "i": 444,
+  "j": 856,
+  "absence_s": 15.8,
+  "gap_s": 17.2,
+  "close": false
  },
  "spiderman_pixel_2s2": {
   "clip": "clip_d1l_023",
-  "i": 480,
-  "j": 1283,
-  "absence_s": 15.4,
-  "gap_s": 33.5,
-  "close": true
- },
- "mario_clay_2s1": {
-  "clip": "clip_d1l_021",
-  "i": 480,
-  "j": 1310,
-  "absence_s": 15.5,
-  "gap_s": 34.6,
-  "close": true
+  "i": 0,
+  "j": 885,
+  "absence_s": 9.4,
+  "gap_s": 36.9,
+  "close": false
  },
  "elsa_ghibli_2s0": {
   "clip": "clip_d1l_041",
@@ -97,18 +89,26 @@
  },
  "link_lowpoly_2s0": {
   "clip": "clip_d1l_040",
-  "i": 408,
-  "j": 1142,
-  "absence_s": 14.4,
-  "gap_s": 30.6,
-  "close": true
+  "i": 0,
+  "j": 797,
+  "absence_s": 18.4,
+  "gap_s": 33.2,
+  "close": false
  },
  "goku_retro90s_2s1": {
   "clip": "clip_d1l_031",
-  "i": 456,
-  "j": 1231,
-  "absence_s": 15.8,
-  "gap_s": 32.3,
+  "i": 0,
+  "j": 853,
+  "absence_s": 6.2,
+  "gap_s": 35.5,
+  "close": false
+ },
+ "mario_clay_2s1": {
+  "clip": "clip_d1l_021",
+  "i": 480,
+  "j": 1310,
+  "absence_s": 15.5,
+  "gap_s": 34.6,
   "close": true
  }
 }
