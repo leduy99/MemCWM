@@ -701,21 +701,21 @@ const SHORT = new Set(STYLES.slice(0, 4).map(x => x[0]));
   let meta = {}, btns = [];
   const sel = (k, play) => {
     const [, who, style] = STYLES.find(x => x[0] === k), m = meta[k];
-    v.poster = `media/videos/style_${k}.jpg?v=7`; v.src = `media/videos/style_${k}.mp4?v=7`;
+    v.poster = `media/videos/style_${k}.jpg?v=8`; v.src = `media/videos/style_${k}.mp4?v=8`;
     if (play) v.play().catch(() => {});
     $("#st-cap").innerHTML = `<span><b>${who}</b>, ${style}</span><span>${SHORT.has(k) ? "57-second" : "one-minute"} walk, memory on</span>`;
     $(".fs").style.visibility = m ? "" : "hidden";                     // a walk that never returns: no pair
-    if (m) { $("#st-a").src = `media/figures/style_first_${k}.jpg?v=7`; $("#st-b").src = `media/figures/style_back_${k}.jpg?v=7`; }
+    if (m) { $("#st-a").src = `media/figures/style_first_${k}.jpg?v=8`; $("#st-b").src = `media/figures/style_back_${k}.jpg?v=8`; }
     $("#st-ta").textContent = m ? `${(m.i / 24).toFixed(1)} s` : "";
     $("#st-tb").textContent = m ? `${(m.j / 24).toFixed(1)} s, ${m.absence_s} s out of view` : "";
     btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   };
   for (const [k, who, style] of STYLES) {
     const b = h("button", { type: "button", "data-k": k, "aria-pressed": false, title: `${who}, ${style}` },
-      `<img src="media/videos/style_${k}.jpg?v=7" alt=""><span><b>${who}</b>${style}</span>`);
+      `<img src="media/videos/style_${k}.jpg?v=8" alt=""><span><b>${who}</b>${style}</span>`);
     b.addEventListener("click", () => sel(k, true)); strip.appendChild(b); btns.push(b);
   }
-  fetch("media/figures/style_pairs.json?v=7").then(r => r.json()).then(m => { meta = m; sel(STYLES[0][0], false); })
+  fetch("media/figures/style_pairs.json?v=8").then(r => r.json()).then(m => { meta = m; sel(STYLES[0][0], false); })
     .catch(() => sel(STYLES[0][0], false));
 })();
 
