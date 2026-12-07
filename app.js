@@ -685,7 +685,7 @@ function legend(el, items) {
 })();
 
 /* ---------- styles gallery ---------- */
-const STYLES = [   // the first four: 57 s takes of the newer model (2026-12-05); the rest: one-minute takes
+const STYLES = [   // all 57 s takes of the high-resolution models (2026-12-05, 2026-12-07) except Naruto (one-minute take)
   ["luffy_watercolor_2s0", "Luffy", "watercolour"], ["mario_clay_2s1", "Mario", "claymation"],
   ["link_lowpoly_2s0", "Link", "low-poly"], ["goku_retro90s_2s1", "Goku", "90s anime"],
   ["naruto_anime2d_2s0", "Naruto", "2D anime"], ["gojo_spiderverse_2s0", "Gojo", "Spider-Verse"],
@@ -694,28 +694,28 @@ const STYLES = [   // the first four: 57 s takes of the newer model (2026-12-05)
   ["vader_inkwash_2s0", "Darth Vader", "ink wash"], ["ironman_realistic_2s0", "Iron Man", "photoreal"],
   ["batman_gotham_2s2", "Batman", "night animation"],
 ];
-const SHORT = new Set(STYLES.slice(0, 4).map(x => x[0]));
+const SHORT = new Set(STYLES.map(x => x[0]).filter(k => k !== "naruto_anime2d_2s0"));
 /* ---------- characters and styles: one featured take, its first visit and revisit, and a strip of all takes ---------- */
 (function gallery() {
   const v = $("#st-video"), strip = $("#st-thumbs"); if (!v) return;
   let meta = {}, btns = [];
   const sel = (k, play) => {
     const [, who, style] = STYLES.find(x => x[0] === k), m = meta[k];
-    v.poster = `media/videos/style_${k}.jpg?v=8`; v.src = `media/videos/style_${k}.mp4?v=8`;
+    v.poster = `media/videos/style_${k}.jpg?v=9`; v.src = `media/videos/style_${k}.mp4?v=9`;
     if (play) v.play().catch(() => {});
     $("#st-cap").innerHTML = `<span><b>${who}</b>, ${style}</span><span>${SHORT.has(k) ? "57-second" : "one-minute"} walk, memory on</span>`;
     $(".fs").style.visibility = m ? "" : "hidden";                     // a walk that never returns: no pair
-    if (m) { $("#st-a").src = `media/figures/style_first_${k}.jpg?v=8`; $("#st-b").src = `media/figures/style_back_${k}.jpg?v=8`; }
+    if (m) { $("#st-a").src = `media/figures/style_first_${k}.jpg?v=9`; $("#st-b").src = `media/figures/style_back_${k}.jpg?v=9`; }
     $("#st-ta").textContent = m ? `${(m.i / 24).toFixed(1)} s` : "";
     $("#st-tb").textContent = m ? `${(m.j / 24).toFixed(1)} s, ${m.absence_s} s out of view` : "";
     btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   };
   for (const [k, who, style] of STYLES) {
     const b = h("button", { type: "button", "data-k": k, "aria-pressed": false, title: `${who}, ${style}` },
-      `<img src="media/videos/style_${k}.jpg?v=8" alt=""><span><b>${who}</b>${style}</span>`);
+      `<img src="media/videos/style_${k}.jpg?v=9" alt=""><span><b>${who}</b>${style}</span>`);
     b.addEventListener("click", () => sel(k, true)); strip.appendChild(b); btns.push(b);
   }
-  fetch("media/figures/style_pairs.json?v=8").then(r => r.json()).then(m => { meta = m; sel(STYLES[0][0], false); })
+  fetch("media/figures/style_pairs.json?v=9").then(r => r.json()).then(m => { meta = m; sel(STYLES[0][0], false); })
     .catch(() => sel(STYLES[0][0], false));
 })();
 
