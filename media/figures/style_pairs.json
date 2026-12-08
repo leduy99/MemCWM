@@ -94,5 +94,29 @@
   "absence_s": 10.4,
   "gap_s": 32.2,
   "close": true
+ },
+ "tanjiro_anime2d_2s0": {
+  "clip": "clip_d1l_047",
+  "i": 324,
+  "j": 1256,
+  "absence_s": 11.3,
+  "gap_s": 38.8,
+  "close": true
+ },
+ "capamerica_realistic_2s2": {
+  "clip": "clip_d1l_003",
+  "i": 408,
+  "j": 1248,
+  "absence_s": 14.2,
+  "gap_s": 35.0,
+  "close": true
+ },
+ "sasuke_anime2d_2s0": {
+  "clip": "clip_d1l_028",
+  "i": 360,
+  "j": 1191,
+  "absence_s": 12.9,
+  "gap_s": 34.6,
+  "close": true
  }
 }
