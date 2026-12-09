@@ -1,0 +1,29 @@
+[project]
+name = "memcwm"
+version = "1.0.0"
+description = "MemCWM: memory for revisits in code world models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    # Lightricks' LTX-2 packages at the commit the paper used (LTX-2.x Community License)
+    "ltx-core @ git+https://github.com/Lightricks/LTX-2.git@400fd31054597515f47125691032c04b1c3ee24e#subdirectory=packages/ltx-core",
+    "ltx-trainer @ git+https://github.com/Lightricks/LTX-2.git@400fd31054597515f47125691032c04b1c3ee24e#subdirectory=packages/ltx-trainer",
+    "torch>=2.7",
+    "numpy",
+    "pillow",
+    "av",
+    "opencv-python",
+    "safetensors",
+    "huggingface-hub",
+]
+
+[project.optional-dependencies]
+bench = ["lpips"]
+
+[tool.setuptools]
+packages = ["memcwm"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
