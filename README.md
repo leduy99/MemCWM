@@ -34,12 +34,13 @@ pip install -e ".[bench]"        # installs Lightricks' ltx-core and ltx-trainer
 
 | what | where | environment variable |
 |---|---|---|
-| MemCWM renderer (4 steps, 672x384) | [TODO: Hugging Face link] | `MEMCWM_CHECKPOINT` |
+| MemCWM renderer (4 steps, 672x384) | [leduy99/MemCWM](https://huggingface.co/leduy99/MemCWM), `memcwm-22b-4step.safetensors` | `MEMCWM_CHECKPOINT` |
 | LTX-2.3 22B dev (VAE, text connectors) | [Lightricks/LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3), `ltx-2.3-22b-dev.safetensors` | `LTX_CHECKPOINT` |
 | Gemma 3 12B text encoder | [google/gemma-3-12b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized) (gated) | `GEMMA_DIR` |
 
 ```bash
-export MEMCWM_CHECKPOINT=/path/to/memcwm_4step.safetensors
+huggingface-cli download leduy99/MemCWM memcwm-22b-4step.safetensors --local-dir weights
+export MEMCWM_CHECKPOINT=weights/memcwm-22b-4step.safetensors
 export LTX_CHECKPOINT=/path/to/ltx-2.3-22b-dev.safetensors
 export GEMMA_DIR=/path/to/gemma-3-12b-it-qat-q4_0-unquantized
 ```
